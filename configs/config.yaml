@@ -1,0 +1,58 @@
+# ============================================================
+# Plant Disease Detection — Central Configuration
+# ============================================================
+
+# ─── Data ───────────────────────────────────────────────────
+data:
+  image_size: 224           # Input image dimension (H x W)
+  batch_size: 32
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  num_classes: 38           # PlantVillage: 38 disease / healthy classes
+  dataset_name: "plant_village"
+  raw_dir: "data/raw/train_raw"
+  processed_dir: "data/processed"
+  sample_dir: "data/sample"
+
+# ─── Training ───────────────────────────────────────────────
+training:
+  epochs: 50
+  learning_rate: 0.001
+  early_stopping_patience: 5
+  reduce_lr_patience: 3
+  reduce_lr_factor: 0.5
+  optimizer: "adam"         # adam | sgd | rmsprop
+  loss: "categorical_crossentropy"
+  seed: 42
+
+# ─── Model ──────────────────────────────────────────────────
+model:
+  backbone: "efficientnetb0"    # resnet50 | efficientnetb0 | mobilenetv2 | custom_cnn
+  fine_tune_from: 100           # Unfreeze layers from this index onward (null = frozen)
+  dropout: 0.5
+  dense_units: 256
+
+# ─── Output Paths ───────────────────────────────────────────
+output:
+  models_dir: "outputs/models"
+  history_dir: "outputs/history"
+  plots_dir: "outputs/plots"
+  predictions_dir: "outputs/predictions"
+
+# ─── Grad-CAM ───────────────────────────────────────────────
+gradcam:
+  alpha: 0.4                # Heatmap overlay transparency
+  colormap: "jet"
+
+# ─── Augmentation ───────────────────────────────────────────
+augmentation:
+  rotation_range: 30
+  width_shift_range: 0.15
+  height_shift_range: 0.15
+  shear_range: 0.1
+  zoom_range: 0.2
+  horizontal_flip: true
+  vertical_flip: false
+  brightness_range: [0.8, 1.2]
+  fill_mode: "nearest"
